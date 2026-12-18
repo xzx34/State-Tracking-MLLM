@@ -1,0 +1,5 @@
+{
+  "protocol_id": "commuting-topology-transfer-v1",
+  "master_seed": 20260830,
+  "split_counts": {"calibration": 8, "development": 4, "heldout": 32}
+}

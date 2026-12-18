@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the paper below.
+title: "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning"
+authors:
+  - family-names: Xu
+    given-names: Zixiang
+  - family-names: Peng
+    given-names: Yuyang
+  - family-names: Yu
+    given-names: Chenxiao
+  - family-names: Li
+    given-names: Jiate
+  - family-names: Zhao
+    given-names: Yue
+preferred-citation:
+  type: conference-paper
+  title: "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning"
+  authors:
+    - family-names: Xu
+      given-names: Zixiang
+    - family-names: Peng
+      given-names: Yuyang
+    - family-names: Yu
+      given-names: Chenxiao
+    - family-names: Li
+      given-names: Jiate
+    - family-names: Zhao
+      given-names: Yue
+  conference:
+    name: International Conference on Learning Representations (ICLR)
+  year: 2027

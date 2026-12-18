@@ -1,0 +1,93 @@
+{
+  "protocol_version": "1.0",
+  "schema_version": "4.0",
+  "protocol_id": "commuting_dense_n4_add_add_v1",
+  "master_seed": 20260721,
+  "nodes": [
+    "n0",
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "initial_edges": [
+    ["n0", "n3"],
+    ["n1", "n2"],
+    ["n1", "n3"],
+    ["n2", "n3"]
+  ],
+  "canonical_edits": [
+    {
+      "edit_id": "e1",
+      "operation": "add",
+      "edge": ["n0", "n1"]
+    },
+    {
+      "edit_id": "e2",
+      "operation": "add",
+      "edge": ["n0", "n2"]
+    }
+  ],
+  "histories": {
+    "H12": ["e1", "e2"],
+    "H21": ["e2", "e1"]
+  },
+  "source_modalities": [
+    "text",
+    "image"
+  ],
+  "queries": [
+    {
+      "query_id": "degree:n0",
+      "family": "degree",
+      "args": {"node": "n0"},
+      "affected": true,
+      "match_id": "degree-main"
+    },
+    {
+      "query_id": "degree:n3",
+      "family": "degree",
+      "args": {"node": "n3"},
+      "affected": false,
+      "match_id": "degree-main"
+    },
+    {
+      "query_id": "shortest_path:n0:n1",
+      "family": "shortest_path",
+      "args": {"source": "n0", "target": "n1"},
+      "affected": true,
+      "match_id": "shortest-path-main"
+    },
+    {
+      "query_id": "shortest_path:n1:n2",
+      "family": "shortest_path",
+      "args": {"source": "n1", "target": "n2"},
+      "affected": false,
+      "match_id": "shortest-path-main"
+    }
+  ],
+  "repeat_count": 48,
+  "split_counts": {
+    "localization": 16,
+    "development": 8,
+    "heldout_test": 24
+  },
+  "operations": {
+    "default_selection": "localization",
+    "allowed_runner_splits": ["localization"],
+    "development_opened": false,
+    "heldout_opened": false
+  },
+  "analysis": {
+    "primary_split": "localization",
+    "main_estimand": {
+      "name": "H21-H12 source-by-query checkerboard",
+      "symbol": "D_commute",
+      "history_contrast": "H21-H12",
+      "cell_effect": "E=(H21-H12)_affected-(H21-H12)_matched_unaffected",
+      "contrast": "D_commute=[(E_degree,text-E_shortest,text)-(E_degree,image-E_shortest,image)]",
+      "unit": "replicate",
+      "source_modalities": ["text", "image"],
+      "query_families": ["degree", "shortest"]
+    }
+  }
+}

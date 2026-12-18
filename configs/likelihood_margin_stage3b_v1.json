@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0",
+  "protocol_id": "likelihood-margin-atlas-v1",
+  "node_sizes": [4, 6, 8, 10],
+  "legal_support_rule": "derive_complete_simple_graph_support",
+  "assistant_end_of_turn": {
+    "qwen3_5": {
+      "text": "<|im_end|>",
+      "token_id": 248046
+    },
+    "qwen3_vl": {
+      "text": "<|im_end|>",
+      "token_id": 151645
+    },
+    "gemma4": {
+      "text": "<turn|>",
+      "token_id": 106
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "state-tracking-mllm"
+version = "0.1.0"
+description = "Code for \"Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning\" (ICLR 2027)."
+license = "MIT"
+readme = "README.md"
+authors = [
+  {name = "Zixiang Xu"},
+  {name = "Yuyang Peng"},
+  {name = "Chenxiao Yu"},
+  {name = "Jiate Li"},
+  {name = "Yue Zhao"},
+]
+requires-python = ">=3.10"
+dependencies = [
+  "networkx==3.6.1",
+  "Pillow==11.3.0",
+]
+
+[project.optional-dependencies]
+model = [
+  "accelerate==1.13.0",
+  "modelscope==1.38.1",
+  "safetensors==0.8.0",
+  "torch==2.11.0",
+  "torchvision==0.26.0",
+  "transformers==5.13.0",
+]
+
+[project.scripts]
+gw = "graph_world.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
